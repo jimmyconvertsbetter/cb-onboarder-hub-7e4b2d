@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Converts Better — On-boarder Training &amp; Daily Working Guide</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-dark {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.2);
+    }
+    .btn-dark:hover { background: rgba(255,255,255,0.18); }
+
+    nav.tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tabs-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      padding: 8px 16px;
+      white-space: nowrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 26px auto 60px;
+      padding: 0 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { margin: 0 0 8px; font-size: 24px; }
+    .hero p { margin: 0; color: rgba(255,255,255,0.92); max-width: 780px; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 18px 0 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card.clickable {
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .step-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .section-card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .callout {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: var(--amber);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      margin-top: 14px;
+    }
+    .callout-green {
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    ul.checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    ul.checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14.5px;
+    }
+    ul.checklist li:last-child { border-bottom: none; }
+    ul.checklist li:hover { background: var(--surface-alt); }
+    ul.checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    ul.checklist li.done label {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    ul.checklist label { cursor: pointer; flex: 1; }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .who-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .who-item strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .who-item span { color: var(--muted); }
+
+    .link-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .link-row:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12.5px;
+      padding: 18px 20px 40px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 22px 20px; }
+      .section-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="openTab('start')">
+        <span class="brand-badge">CB</span>
+        <div>
+          <h1>On-boarder Training &amp; Daily Working Guide</h1>
+          <p>One unified hub for Day 1 and every client after</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-dark" onclick="resetChecks()" title="Uncheck all saved tick-boxes for a new client">↺ Reset Checkboxes</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Onboarding stages">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="start" onclick="openTab('start')">1. Start Here / About Us</button>
+      <button class="tab-btn" data-tab="map" onclick="openTab('map')">2. Big Picture Map</button>
+      <button class="tab-btn" data-tab="call1" onclick="openTab('call1')">3. Pre-Call &amp; Call #1</button>
+      <button class="tab-btn" data-tab="days15" onclick="openTab('days15')">4. Days 1–5 Prep</button>
+      <button class="tab-btn" data-tab="call2" onclick="openTab('call2')">5. Call #2 &amp; Go-Live</button>
+      <button class="tab-btn" data-tab="days1030" onclick="openTab('days1030')">6. Days 10–30 &amp; Handoff</button>
+      <button class="tab-btn" data-tab="ref" onclick="openTab('ref')">7. Quick Reference</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: START HERE / ABOUT US -->
+    <section id="tab-start" class="panel active">
+      <div class="hero">
+        <h2>Welcome to Converts Better</h2>
+        <p>We help real local businesses — auto shops, dentists, chiropractors, spas, contractors, tax firms — get found at the top of <strong>Google Search</strong>, <strong>Google Maps</strong>, and <strong>AI tools like ChatGPT</strong>, and turn visitors into paying customers using fast websites and instant human-style text follow-ups. We only take on <strong>one business per industry in each area</strong>.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card">
+          <span class="step-pill">Your Role in Plain English</span>
+          <h3>You own a client's first 30 days</h3>
+          <p>Once Sales signs a new client, you don't need to code, design, or build websites — our systems and SEO team handle that behind the scenes. Your job is to be their calm, organized guide from Day 1 setup, through launching their website, to handing a happy client to Customer Support on Day 30.</p>
+        </div>
+        <div class="card">
+          <span class="step-pill">The Two 30-Day Clocks</span>
+          <h3>What you're protecting</h3>
+          <p><strong>1. 30-Day Money-Back Guarantee:</strong> Starts the day Sales signs them. Every wasted day eats into our 30 days to show wins.<br /><br /><strong>2. Monthly Billing:</strong> Stays paused at <strong>$0/month</strong> while we build and only starts the day their website goes live.</p>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>Who's Who (The Short Version)</h3>
+        <div class="who-grid">
+          <div class="who-item"><strong>Edward &amp; Fatih</strong><span>Co-Owners. Edward runs SEO strategy &amp; ONYX/DIAMOND; Fatih (CTO) runs Engine, Client Portal, texting &amp; hosting.</span></div>
+          <div class="who-item"><strong>Nick</strong><span>COO / CFO / Director — Operations &amp; finance across the company.</span></div>
+          <div class="who-item"><strong>Jack</strong><span>Head of Sales — closes new clients and hands them to you.</span></div>
+          <div class="who-item"><strong>Jimmy</strong><span>Your Manager — leads the On-boarder team; go-to for training, coaching &amp; stuck calls.</span></div>
+          <div class="who-item"><strong>Rod</strong><span>Head of SEO — final quality-check on every website + Google Maps / off-site SEO.</span></div>
+          <div class="who-item"><strong>Hailie</strong><span>Head of Customer Support — takes over long-term care after Day 30.</span></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>How to Use This Guide</h3>
+        <p style="margin:0 0 14px; color:var(--muted);">
+          <strong>Day 1:</strong> Read this page, then click through the <strong>Big Picture Map</strong> and each Stage tab in order.<br />
+          <strong>Every Day After:</strong> Skip straight to whichever tab matches the client step you're working on — your tick-boxes save automatically in your browser.
+        </p>
+        <button class="btn btn-primary" onclick="openTab('map')">✓ I've Read This — Open Big Picture Map →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: BIG PICTURE MAP -->
+    <section id="tab-map" class="panel">
+      <div class="hero">
+        <h2>One Client, First 30 Days — Start to Finish</h2>
+        <p>Click any step card below to jump straight into its live working checklist.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card clickable" onclick="openTab('call1')">
+          <span class="step-pill">Step 1 · 2 Mins Before</span>
+          <h3>Pre-Call Check</h3>
+          <p>Quick sanity check in your Onboarding Cockpit before you join: contract signed, card on file, and Growth Plan scanned the right city/state.</p>
+        </div>
+        <div class="card clickable" onclick="openTab('call1')">
+          <span class="step-pill">Step 2 · Day 1 · 20–30 Mins</span>
+          <h3>Call #1: Kickoff &amp; Setup</h3>
+          <p>Record the call, confirm basics on screen-share, email the rest of the 15-question form, send the 1-click Google Business request, book Call #2, tour the Client Portal, and upload the call.</p>
+        </div>
+        <div class="card clickable" onclick="openTab('days15')">
+          <span class="step-pill">Step 3 · Days 1–5</span>
+          <h3>Website Build &amp; Chasing</h3>
+          <p>While our team builds and QC-checks the site and carriers review texting, chase any missing IRS tax letter, share the two 60-second video scripts, and prep GoDaddy login for Call #2.</p>
+        </div>
+        <div class="card clickable" onclick="openTab('call2')">
+          <span class="step-pill">Step 4 · End of Week 1</span>
+          <h3>Call #2: Show Finished Website</h3>
+          <p>Walk them through their finished website and 1-click Review button. Keep friendly control: <strong>one small round of tweaks max</strong>. Launch right away if ready, or book a quick Call #3.</p>
+        </div>
+        <div class="card clickable" onclick="openTab('call2')">
+          <span class="step-pill">Step 5 · Call #2 or #3</span>
+          <h3>Go Live: Connect Their Domain</h3>
+          <p>Reassure them email won't skip a beat, connect via <strong>1-Button Domain Connect</strong> (or GoDaddy screen share), flip their site &amp; texting live, and monthly billing begins.</p>
+        </div>
+        <div class="card clickable" onclick="openTab('days1030')">
+          <span class="step-pill">Step 6 · Days 10–30</span>
+          <h3>Active Care &amp; Handoff</h3>
+          <p>Check in via <strong>Client Portal Chat</strong>, highlight wins (pages indexed, reviews, leads acknowledged), finish chasing 60s videos, and hand off warmly to <strong>Hailie's Support team</strong> on Day 30.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRE-CALL & CALL #1 -->
+    <section id="tab-call1" class="panel">
+      <div class="quick-bar">
+        <a class="btn btn-primary" href="https://jimmyconvertsbetter.github.io/cb-onboarder-driver-6e8b3a/?v=5" target="_blank" rel="noopener">▶ Call #1 In-Call Driver ↗</a>
+        <a class="btn" href="https://jimmyconvertsbetter.github.io/cb-call1-script-2f7b9d/?v=3" target="_blank" rel="noopener">🗣 Script &amp; Q1–Q15 Reasons ↗</a>
+        <a class="btn" href="https://onboarding.convertsbetterhq.com/sop" target="_blank" rel="noopener">🖼 Visual Screenshot Guide ↗</a>
+      </div>
+
+      <div class="section-card">
+        <h3>1. Pre-Flight Check <span class="tag">10 Mins Before — Don't Share Screen Yet</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1-1" /><label for="c1-1">Open <a href="https://onboarding.convertsbetterhq.com/" target="_blank" rel="noopener">onboarding.convertsbetterhq.com</a> (<strong>Upcoming</strong> tab) — confirm the day-before reminder sent in Diamond.</label></li>
+          <li><input type="checkbox" id="c1-2" /><label for="c1-2">Check the 4 status pills (<code>Agreement</code>, <code>Payment</code>, <code>A2P</code>, <code>Questionnaire</code>) + the <code>Retainer:</code> pricing pill before sharing screen.</label></li>
+          <li><input type="checkbox" id="c1-3" /><label for="c1-3"><strong>Privacy rule:</strong> Internal notes go <strong>only</strong> inside <strong>Manager Controls</strong> — never in the screen-shared bottom <code>Anything Extra</code> box.</label></li>
+          <li><input type="checkbox" id="c1-4" /><label for="c1-4">Sanity-check that the Growth Plan scanned the <strong>right city &amp; state</strong> and matched the right Google Business Profile.</label></li>
+          <li><input type="checkbox" id="c1-5" /><label for="c1-5">Switch to <strong>Screen-Share</strong> mode and prepare to share <strong>only this single browser tab</strong> (never your full desktop).</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>2. Face-to-Face Open <span class="tag">Before Sharing Screen · ~3–5 Mins</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1-6" /><label for="c1-6">Click <strong>Join Meet</strong> and confirm <strong>recording + transcription</strong> are on right away.</label></li>
+          <li><input type="checkbox" id="c1-7" /><label for="c1-7">Give the 60s <strong>3-Call Roadmap</strong> (Call #1 → ~7-day build → Call #2 Website Presentation → optional quick Call #3) + our <strong>"No Handcuffs"</strong> motto.</label></li>
+          <li><input type="checkbox" id="c1-8" /><label for="c1-8">Warn them upfront to ignore the plain temporary <strong>A2P compliance page</strong> (monthly billing stays $0/month until Go-Live).</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>3. Screen-Share Basics &amp; Email Form Link <span class="tag">~10–12 Mins</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1-9" /><label for="c1-9">Walk core basics (<strong>Q1–Q7</strong>): real staffed street address (never hide it), old <code>.com</code> domains, forwarding phone (<code>Q4</code> + &lt;1m coffee-typo text-back), <code>Q5</code> 3 fresh photos/mo + fake review check, all location hours (<code>Q6</code>), target + excluded towns (<code>Q7</code>).</label></li>
+          <li><input type="checkbox" id="c1-10" /><label for="c1-10">Confirm <strong>Top 3 money services</strong> + <strong>explicit yes</strong> to any public prices (<code>Q8</code>), booking link-outs (<code>Q11</code>), exact 4-digit Year Opened (<code>Q12</code>), real staff names/LinkedIn/1-hop verification links (<code>Q13</code> — never call them "backlinks").</label></li>
+          <li><input type="checkbox" id="c1-11" /><label for="c1-11">Point out the <strong>Q14 voice microphone</strong> button and <strong>Q15 IRS EIN / signed W-9</strong> upload (skip chasing if already green <code>✓ Verified in Engine</code>).</label></li>
+          <li><input type="checkbox" id="c1-12" /><label for="c1-12">Click <strong>Email Form Link to Client</strong> so they can finish the rest on their own time (build starts once finished).</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>4. Send the 1-Click Google Business Request <span class="tag">Stop Screen-Share First!</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1-13" /><label for="c1-13">Pause screen-share → switch to <strong>Manager</strong> → verify <strong>Business Name + Street Address</strong> → click <strong>Send 1-Click Google Business Request</strong>.</label></li>
+          <li><input type="checkbox" id="c1-14" /><label for="c1-14">Wait while they tap <strong>Approve</strong> in Gmail (turns green automatically). Use manual <code>welcome@convertsbetter.com</code> invite <strong>only</strong> as backup.</label></li>
+          <li><input type="checkbox" id="c1-15" /><label for="c1-15">Ask who holds their <strong>GoDaddy / domain login</strong> so it's ready for Call #2. (If HostGator/cPanel email is flagged, tell them not to cancel hosting and flag Fatih.)</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>5. Book Call #2, 60s Portal Tour &amp; Wrap-Up</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c1-16" /><label for="c1-16">Switch back to <strong>Screen-Share</strong> → click <strong>Client Time</strong> → pick a slot ~7–8 days out → click <strong>Move Meet → 2. Website Presentation (45 min)</strong>.</label></li>
+          <li><input type="checkbox" id="c1-17" /><label for="c1-17">Paste <a href="https://clients.convertsbetter.com/" target="_blank" rel="noopener">https://clients.convertsbetter.com</a> in chat — cover: <strong>use Dashboard Chat</strong>, EIN/two-step billing, forwarding number, and wait for our <strong>2× 60s video scripts</strong>.</label></li>
+          <li><input type="checkbox" id="c1-18" /><label for="c1-18">Do a 60s read-back of key details, <strong>click "End meeting for all"</strong>, leave <code>Mark Onboarding Complete</code> open unless all 15 questions are done, and click <strong>Upload Call</strong> post-call.</label></li>
+        </ul>
+        <div class="callout"><strong>If Blocked:</strong> Contract mismatch → don't sign, message <strong>Jimmy</strong> · Card billing mismatch → <strong>Billing Team</strong> · Spam firewall blocking portal → <code>welcome@convertsbetter.com</code> + <strong>Fatih</strong> · cPanel email → <strong>Fatih</strong>.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DAYS 1-5 PREP -->
+    <section id="tab-days15" class="panel">
+      <div class="section-card">
+        <h3>Right After Call #1 Ends</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d15-1" /><label for="d15-1">Confirm the Call #1 recording was uploaded via <strong>Upload Call</strong> and notes are saved.</label></li>
+          <li><input type="checkbox" id="d15-2" /><label for="d15-2">Monitor the <strong>Waiting on Client</strong> tab on <a href="https://onboarding.convertsbetterhq.com/" target="_blank" rel="noopener">onboarding.convertsbetterhq.com</a> until the emailed form is submitted and moves to <strong>ONYX Pipeline</strong> (follow up gently within 24–48h if unfinished).</label></li>
+          <li><input type="checkbox" id="d15-3" /><label for="d15-3">Confirm any same-day escalations were fired (contract mismatch → Jimmy · billing address mismatch → Billing Team · spam firewall / cPanel email → Fatih).</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>1. Chase Missing IRS EIN Tax Letter (CP 575 / 147C / Signed W-9)</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d15-4" /><label for="d15-4"><strong>Check Q15 first:</strong> If it already shows green <code>✓ Verified in Engine (A2P Submitted)</code>, skip chasing!</label></li>
+          <li><input type="checkbox" id="d15-5" /><label for="d15-5"><strong>Day 1 (+24h):</strong> Friendly nudge in <strong>Portal Chat</strong> (<a href="https://clients.convertsbetter.com/" target="_blank" rel="noopener">clients.convertsbetter.com</a>) + Diamond thread asking for a clear photo or PDF (never typed digits alone).</label></li>
+          <li><input type="checkbox" id="d15-6" /><label for="d15-6"><strong>Day 2–3 (+48–72h):</strong> Gentle follow-up; suggest grabbing a quick PDF from their CPA/bookkeeper (or emailing <code>welcome@convertsbetter.com</code> if their office firewall blocks the portal).</label></li>
+          <li><input type="checkbox" id="d15-7" /><label for="d15-7">Once received, confirm character-for-character match and A2P submission in Engine (quote 5–14 days externally; ~30–40% get a routine first-try resubmit — nothing wrong, monthly billing stays $0/mo until Go-Live).</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>2. Unfinished Form &amp; Build Photos</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d15-8" /><label for="d15-8">Send one polite reminder if any intake fields (prices, licenses, staff LinkedIn links) are still blank.</label></li>
+          <li><input type="checkbox" id="d15-9" /><label for="d15-9"><strong>Check Google Business Profile photos first</strong> — if they already have 15+ real shop/team photos on GBP, don't pester them for more. Only ask when both their old site and GBP lack real photos.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>3. Send &amp; Chase the Two 60-Second Phone Video Scripts</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d15-10" /><label for="d15-10">Post both word-for-word <strong>60-second scripts</strong> inside <strong>Portal Chat</strong> with a quick heads-up text.</label></li>
+          <li><input type="checkbox" id="d15-11" /><label for="d15-11">Reassure them: <em>sideways phone, read off a free teleprompter app in 2 minutes — zero charisma or lighting needed.</em></label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>4. 24–48 Hour Pre-Call #2 Readiness Check</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d15-12" /><label for="d15-12">Confirm <strong>Rod's SEO quality approval</strong> on the staged website.</label></li>
+          <li><input type="checkbox" id="d15-13" /><label for="d15-13">Check <strong>A2P texting status</strong> (so you know if Call #2 can go straight to Live Launch).</label></li>
+          <li><input type="checkbox" id="d15-14" /><label for="d15-14">Send the <strong>Pre-Call #2 reminder</strong> asking them to bring their <strong>GoDaddy / domain login</strong> (reschedule link: <a href="https://convertsbettermeet.com/2" target="_blank" rel="noopener">convertsbettermeet.com/2</a>).</label></li>
+        </ul>
+        <div class="callout"><strong>If Blocked:</strong> EIN missing &gt;72h → flag <strong>Jimmy</strong> · Client anxious or mentions "refund" → reassure $0/mo + escalate to <strong>Jimmy</strong> same day · Build not QC-approved 24h out → alert <strong>Rod / Jimmy</strong>.</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CALL #2 & GO-LIVE -->
+    <section id="tab-call2" class="panel">
+      <div class="quick-bar">
+        <a class="btn btn-primary" href="https://jimmyconvertsbetter.github.io/cb-website-presentation-5d9e1b/?v=2" target="_blank" rel="noopener">▶ Call #2 Website Presentation Walkthrough ↗</a>
+        <a class="btn" href="https://jimmyconvertsbetter.github.io/cb-call2-infographic-4c7a9e/?v=10" target="_blank" rel="noopener">📊 Call #2 SEO &amp; Conversion Infographic ↗</a>
+      </div>
+
+      <div class="section-card">
+        <h3>1. Pre-Flight Check <span class="tag">10 Mins Before — Don't Share Screen Yet</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c2-1" /><label for="c2-1">Confirm <strong>Rod's final SEO QC approval</strong> on the staged website.</label></li>
+          <li><input type="checkbox" id="c2-2" /><label for="c2-2"><strong>Hard Launch Law:</strong> Check <strong>A2P carrier texting</strong> status — <strong>never</strong> take a real website live until texting is green.</label></li>
+          <li><input type="checkbox" id="c2-3" /><label for="c2-3">Re-verify email hosting safety: Google Workspace / Microsoft 365 are safe for 1-Button Connect; <strong>HostGator / cPanel email</strong> needs <strong>Fatih's</strong> clearance first (tell client <strong>not</strong> to cancel old hosting yet).</label></li>
+          <li><input type="checkbox" id="c2-4" /><label for="c2-4">Share <strong>only the single browser tab</strong> showing their staged site / Client Portal.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>2. Present the Finished Website <span class="tag">~10–15 Mins</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c2-5" /><label for="c2-5">Walk through homepage <strong>above the fold</strong>: #1 service + city headline, real Google reviews, fast form, forwarding phone number, and any key offers/guarantees.</label></li>
+          <li><input type="checkbox" id="c2-6" /><label for="c2-6">Click through 2–3 <code>Service</code> pages (pricing tables), <code>Suburb</code> pages, <code>Blog &amp; Local Guides</code>, and clean booking link-outs.</label></li>
+          <li><input type="checkbox" id="c2-7" /><label for="c2-7">Demo <a href="https://clients.convertsbetter.com/" target="_blank" rel="noopener">https://clients.convertsbetter.com</a> and the 1-click <strong>Request Review</strong> button.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>3. Hold the 1-Round Edit Cap Calmly</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c2-8" /><label for="c2-8">Keep tweaks strictly to <strong>1 small pass</strong> (brand colors or factual details only — no layout redesigns or above-the-fold rewrites).</label></li>
+          <li><input type="checkbox" id="c2-9" /><label for="c2-9">No heavy third-party calculator/widget script embeds (offer a clean link out instead), and keep Shopify / online stores separate with a link out.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>4. Go Live Now vs. Book Call #3</h3>
+        <div class="callout callout-green" style="margin-top:0; margin-bottom:14px;">
+          <strong>Path 1 (Zero edits + A2P green):</strong> Go straight to <strong>Step 5 (Go-Live)</strong> below.<br />
+          <strong>Path 2 (1 small tweak round OR waiting on A2P):</strong> Log exact tweaks in <strong>Manager Controls</strong> → book <strong>Call #3 (3. Go Live &amp; DNS)</strong> 48–72h out via <strong>Client Time → Move Meet</strong> (backup: <a href="https://convertsbettermeet.com/2" target="_blank" rel="noopener">convertsbettermeet.com/2</a>).
+        </div>
+        <h3>5. Go Live: Safe Domain Switch</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="c2-10" /><label for="c2-10">Reassure them first: <strong>office email won't skip a beat</strong> (MX/SPF records stay pre-locked).</label></li>
+          <li><input type="checkbox" id="c2-11" /><label for="c2-11">Connect via <strong>1-Button Domain Connect</strong> inside <a href="https://clients.convertsbetter.com/" target="_blank" rel="noopener">clients.convertsbetter.com</a> (or guide GoDaddy calmly on screen share).</label></li>
+          <li><input type="checkbox" id="c2-12" /><label for="c2-12">Verify the live HTTPS site, 301 redirects, form, and tracking number (monthly billing starts automatically once verified live).</label></li>
+          <li><input type="checkbox" id="c2-13" /><label for="c2-13">Send <strong>Milestone 3 (Launch Celebration)</strong> and shift them onto <strong>100% Client Portal Chat</strong> for Week 2+.</label></li>
+        </ul>
+        <div class="callout"><strong>If Blocked:</strong> cPanel email without Fatih sign-off → pause &amp; message <strong>Fatih</strong> · Missing GoDaddy login/2FA → text login holder &amp; book 10m Call #3 · Wants 2nd redesign round or mentions refund → stay calm, flag <strong>Jimmy</strong> same day.</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DAYS 10-30 & HANDOFF -->
+    <section id="tab-days1030" class="panel">
+      <div class="section-card">
+        <h3>Golden Rules Every Week</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d30-1" /><label for="d30-1"><strong>100% Client Portal Chat</strong> (<a href="https://clients.convertsbetter.com/" target="_blank" rel="noopener">clients.convertsbetter.com</a>) so the whole team + Support see the full history.</label></li>
+          <li><input type="checkbox" id="d30-2" /><label for="d30-2"><strong>Warm, plain human writing</strong> — no robotic AI text or long em-dashes.</label></li>
+          <li><input type="checkbox" id="d30-3" /><label for="d30-3"><strong>GBP &amp; Review-Reply Safety:</strong> Never put phone numbers or website links inside GBP posts or owner review replies. For medical/dental/chiro/spa clients (HIPAA), never confirm someone was a patient or mention their treatment publicly.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>1. Weeks 2–4 Progress Check-Ins</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d30-4" /><label for="d30-4"><strong>Week 2 (3–5 days post-launch):</strong> Confirm Google/Bing indexing kicked in, all automations (45s text-back, missed-call text-back, phone forwarding) are live, and Rod's directory citations are rolling out.</label></li>
+          <li><input type="checkbox" id="d30-5" /><label for="d30-5"><strong>Weeks 3–4:</strong> Share visible wins — new pages indexed, early Maps pin movement, and Cloud PDF / directory profiles going live.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>2. Google Review Momentum &amp; Free Bad-Review Perk</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d30-6" /><label for="d30-6">Spotlight every new 5-star review; remind them to tap <strong>Request Review</strong> in the Portal (keep past-customer drips under 2.5x normal monthly pace).</label></li>
+          <li><input type="checkbox" id="d30-7" /><label for="d30-7">Coach the <strong>90-day "Edit Old Review" trick</strong> for loyal regulars, encourage real review photos, and suggest a front-desk QR card for walk-in shops.</label></li>
+          <li><input type="checkbox" id="d30-8" /><label for="d30-8">Flag rule-breaking 1-star Google reviews (fake, extortion, never-serviced) for our <strong>free ($0) active-client removal perk</strong>.</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>3. Highlight Leads &amp; Get Client Acknowledgement <span class="tag tag-blue">Mandatory</span></h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d30-9" /><label for="d30-9">Check tracked calls + form/SMS leads weekly in Engine.</label></li>
+          <li><input type="checkbox" id="d30-10" /><label for="d30-10">Call out real leads in <strong>Portal Chat</strong> and <strong>make sure the client replies / acknowledges them</strong>! (If filling up fast, remind them to flag <strong>80% capacity</strong> so we switch to Maintenance Mode.)</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>4. Chase the Two 60-Second Phone Videos</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d30-11" /><label for="d30-11">Friendly weekly nudge until filmed (sideways phone, free teleprompter app, 2 minutes total — zero editing or charisma needed).</label></li>
+          <li><input type="checkbox" id="d30-12" /><label for="d30-12">Send arrived clips to <strong>Rod / SEO Team</strong> (or note pending status cleanly at Day-30 handoff).</label></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>5. Day-30 Health Audit &amp; Warm Handoff to Hailie's Support Team</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d30-13" /><label for="d30-13">Confirm exact Day 30 from Sales Handover date (Clock 1).</label></li>
+          <li><input type="checkbox" id="d30-14" /><label for="d30-14">Check 4 points: (1) site/SSL/email smooth, (2) phone forwarding + text-back active, (3) client saw wins &amp; <strong>acknowledged leads</strong>, (4) <strong>zero open complaints or refund risk</strong>.</label></li>
+          <li><input type="checkbox" id="d30-15" /><label for="d30-15">Update <code>[CB-SYNC]</code> notes in Engine (top services, Days 1–30 wins, 60s videos status, preferences) so they never repeat themselves.</label></li>
+          <li><input type="checkbox" id="d30-16" /><label for="d30-16">Post a warm <strong>Day-30 introduction</strong> to <strong>Hailie's Customer Support team</strong> inside <code>#your-growth-team</code> Portal Chat.</label></li>
+        </ul>
+        <div class="callout"><strong>If Blocked:</strong> Silent 7+ days post-launch → nudge &amp; flag <strong>Jimmy</strong> by Day 21 · Frustration or "refund" → escalate to <strong>Jimmy</strong> same day · Forwarding/texting hiccup → verify Q4 &amp; flag <strong>Fatih</strong>.</div>
+      </div>
+    </section>
+
+    <!-- TAB 7: QUICK REFERENCE -->
+    <section id="tab-ref" class="panel">
+      <div class="section-card">
+        <h3>Daily Tools &amp; Portals</h3>
+        <div class="link-list">
+          <a class="link-row" href="https://onboarding.convertsbetterhq.com/" target="_blank" rel="noopener"><span>Upcoming Onboarding Calls</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://diamond.convertsbetterhq.com" target="_blank" rel="noopener"><span>Diamond (Calendar &amp; Messages)</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://clients.convertsbetter.com/" target="_blank" rel="noopener"><span>Client Portal (EIN, Domain &amp; Chat)</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://convertsbettermeet.com/2" target="_blank" rel="noopener"><span>Reschedule Call #2 / Call #3</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://convertsbettermeet.com/onboarding" target="_blank" rel="noopener"><span>Reschedule Call #1</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://showcase.convertsbetterhq.com/" target="_blank" rel="noopener"><span>Finished Website Showcase</span><span class="tag tag-blue">Open ↗</span></a>
+          <div class="link-row"><span>Onboarding Cockpit</span><span class="tag">Link: TBC</span></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>Live Call Helpers &amp; Scripts</h3>
+        <div class="link-list">
+          <a class="link-row" href="https://jimmyconvertsbetter.github.io/cb-onboarder-driver-6e8b3a/?v=5" target="_blank" rel="noopener"><span>Call #1 In-Call Driver</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://jimmyconvertsbetter.github.io/cb-call1-script-2f7b9d/?v=3" target="_blank" rel="noopener"><span>Call #1 Script &amp; Q1–Q15 Reasons</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://onboarding.convertsbetterhq.com/sop" target="_blank" rel="noopener"><span>Visual Call #1 Screenshot Guide</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://jimmyconvertsbetter.github.io/cb-website-presentation-5d9e1b/?v=2" target="_blank" rel="noopener"><span>Call #2 Presentation Walkthrough</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://jimmyconvertsbetter.github.io/cb-call2-infographic-4c7a9e/?v=10" target="_blank" rel="noopener"><span>Call #2 SEO &amp; Conversion Infographic</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://jimmyconvertsbetter.github.io/cb-objections-playbook-7e2c1a/?v=10" target="_blank" rel="noopener"><span>Objections &amp; Answers (30 Scripts)</span><span class="tag tag-blue">Open ↗</span></a>
+          <a class="link-row" href="https://jimmyconvertsbetter.github.io/cb-all-links-1a9c4e/?v=11" target="_blank" rel="noopener"><span>Master All-Links Directory</span><span class="tag tag-blue">Open ↗</span></a>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>Who to Ping If You're Stuck</h3>
+        <div class="who-grid">
+          <div class="who-item"><strong>→ Jimmy</strong><span>Contract mismatch, 2nd redesign request, anxious/refund risk, EIN &gt;72h, silent client by Day 21.</span></div>
+          <div class="who-item"><strong>→ Fatih</strong><span>HostGator/cPanel email, spam firewall blocking portal, forwarding/texting routing bug.</span></div>
+          <div class="who-item"><strong>→ Billing Team</strong><span>Card billing-address mismatch.</span></div>
+          <div class="who-item"><strong>→ Rod / SEO Team</strong><span>Build not QC-approved 24h before Call #2, 60s video clips received.</span></div>
+          <div class="who-item"><strong>→ Hailie's Customer Support Team</strong><span>Day-30 warm handoff &amp; post-launch care.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Converts Better — Unified On-boarder Training &amp; Daily Working Guide · Checkboxes save automatically on this device.</footer>
+
+  <script>
+    const STORAGE_KEY = 'cb_unified_hub_checks_v1';
+
+    function openTab(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + id);
+      const btn = document.querySelector('.tab-btn[data-tab="' + id + '"]');
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    }
+
+    function loadChecks() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      document.querySelectorAll('ul.checklist input[type="checkbox"]').forEach(cb => {
+        cb.checked = !!saved[cb.id];
+        cb.closest('li').classList.toggle('done', cb.checked);
+        cb.addEventListener('change', () => {
+          cb.closest('li').classList.toggle('done', cb.checked);
+          saveChecks();
+        });
+      });
+    }
+
+    function saveChecks() {
+      const state = {};
+      document.querySelectorAll('ul.checklist input[type="checkbox"]').forEach(cb => {
+        if (cb.checked) state[cb.id] = true;
+      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetChecks() {
+      if (!confirm('Reset all checkboxes so you can start fresh for a new client?')) return;
+      document.querySelectorAll('ul.checklist input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        cb.closest('li').classList.remove('done');
+      });
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    loadChecks();
+    const initialHash = location.hash.replace('#', '');
+    if (initialHash && document.getElementById('tab-' + initialHash)) {
+      openTab(initialHash);
+    }
+  </script>
+</body>
+</html>
