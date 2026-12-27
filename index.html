@@ -304,6 +304,14 @@
       color: #334155;
     }
     .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
     footer {
       text-align: center;
       color: #64748b;
@@ -426,6 +434,10 @@
           <p>Check in via <strong>Client Portal Chat</strong>, highlight wins (pages indexed, reviews, leads acknowledged), finish chasing 60s videos, and hand off warmly to <strong>Hailie's Support team</strong> on Day 30.</p>
         </div>
       </div>
+      <div class="nav-footer">
+        <button class="btn" onclick="openTab('start')">← Back: Start Here / About Us</button>
+        <button class="btn btn-primary" onclick="openTab('call1')">Next: Pre-Call &amp; Call #1 →</button>
+      </div>
     </section>
 
     <!-- TAB 3: PRE-CALL & CALL #1 -->
@@ -484,6 +496,10 @@
         </ul>
         <div class="callout"><strong>If Blocked:</strong> Contract mismatch → don't sign, message <strong>Jimmy</strong> · Card billing mismatch → <strong>Billing Team</strong> · Spam firewall blocking portal → <code>welcome@convertsbetter.com</code> + <strong>Fatih</strong> · cPanel email → <strong>Fatih</strong>.</div>
       </div>
+      <div class="nav-footer">
+        <button class="btn" onclick="openTab('map')">← Back: Big Picture Map</button>
+        <button class="btn btn-primary" onclick="openTab('days15')">Next: Days 1–5 Prep →</button>
+      </div>
     </section>
 
     <!-- TAB 4: DAYS 1-5 PREP -->
@@ -531,6 +547,10 @@
           <li><input type="checkbox" id="d15-14" /><label for="d15-14">Send the <strong>Pre-Call #2 reminder</strong> asking them to bring their <strong>GoDaddy / domain login</strong> (reschedule link: <a href="https://convertsbettermeet.com/2" target="_blank" rel="noopener">convertsbettermeet.com/2</a>).</label></li>
         </ul>
         <div class="callout"><strong>If Blocked:</strong> EIN missing &gt;72h → flag <strong>Jimmy</strong> · Client anxious or mentions "refund" → reassure $0/mo + escalate to <strong>Jimmy</strong> same day · Build not QC-approved 24h out → alert <strong>Rod / Jimmy</strong>.</div>
+      </div>
+      <div class="nav-footer">
+        <button class="btn" onclick="openTab('call1')">← Back: Pre-Call &amp; Call #1</button>
+        <button class="btn btn-primary" onclick="openTab('call2')">Next: Call #2 &amp; Go-Live →</button>
       </div>
     </section>
 
@@ -582,6 +602,10 @@
           <li><input type="checkbox" id="c2-13" /><label for="c2-13">Send <strong>Milestone 3 (Launch Celebration)</strong> and shift them onto <strong>100% Client Portal Chat</strong> for Week 2+.</label></li>
         </ul>
         <div class="callout"><strong>If Blocked:</strong> cPanel email without Fatih sign-off → pause &amp; message <strong>Fatih</strong> · Missing GoDaddy login/2FA → text login holder &amp; book 10m Call #3 · Wants 2nd redesign round or mentions refund → stay calm, flag <strong>Jimmy</strong> same day.</div>
+      </div>
+      <div class="nav-footer">
+        <button class="btn" onclick="openTab('days15')">← Back: Days 1–5 Prep</button>
+        <button class="btn btn-primary" onclick="openTab('days1030')">Next: Days 10–30 &amp; Handoff →</button>
       </div>
     </section>
 
@@ -639,6 +663,10 @@
         </ul>
         <div class="callout"><strong>If Blocked:</strong> Silent 7+ days post-launch → nudge &amp; flag <strong>Jimmy</strong> by Day 21 · Frustration or "refund" → escalate to <strong>Jimmy</strong> same day · Forwarding/texting hiccup → verify Q4 &amp; flag <strong>Fatih</strong>.</div>
       </div>
+      <div class="nav-footer">
+        <button class="btn" onclick="openTab('call2')">← Back: Call #2 &amp; Go-Live</button>
+        <button class="btn btn-primary" onclick="openTab('ref')">Next: Quick Reference →</button>
+      </div>
     </section>
 
     <!-- TAB 7: QUICK REFERENCE -->
@@ -678,6 +706,10 @@
           <div class="who-item"><strong>→ Rod / SEO Team</strong><span>Build not QC-approved 24h before Call #2, 60s video clips received.</span></div>
           <div class="who-item"><strong>→ Hailie's Customer Support Team</strong><span>Day-30 warm handoff &amp; post-launch care.</span></div>
         </div>
+      </div>
+      <div class="nav-footer">
+        <button class="btn" onclick="openTab('days1030')">← Back: Days 10–30 &amp; Handoff</button>
+        <button class="btn btn-primary" onclick="openTab('start')">↺ Back to Start Here</button>
       </div>
     </section>
   </main>
